@@ -3,7 +3,6 @@ def get_todos():
     with open('data.txt', 'r') as file:
         todos = file.readlines()
     return todos
-    print(todos)
 
 def write_todos(todos_arg):
     """Opens a text file and writes content of to do list to the file"""
