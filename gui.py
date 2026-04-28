@@ -35,10 +35,8 @@ while True: # keeps window live until closed
             welwin['todos'].update(values=todos)
         case "todos":
             welwin['todo'].update(value=values['todos'][0])
-
         case fsgui.WIN_CLOSED:
             break
-
 
 welwin.close()
 
