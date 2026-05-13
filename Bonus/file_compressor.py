@@ -12,12 +12,13 @@ input2=sg.Input()
 choice_button2=sg.FolderBrowse("Choose", key="folder")
 
 compress_button=sg.Button("Compress")
+output_lbl=sg.Text("", key="output")
 
 
 ## create the form
 window=sg.Window("File Compressor Utility",layout=[[label1, input1, choice_button1],
                                                    [label2, input2, choice_button2],
-                                                   [compress_button]])
+                                                   [compress_button, output_lbl]])
 
 while True:
     event, values = window.read()
@@ -25,5 +26,5 @@ while True:
     filepaths=values["files"].split(";")
     folder=values["folder"]
     make_archive(filepaths, folder)
-
+    window["output"].update(value="Compression completed")
 window.close()

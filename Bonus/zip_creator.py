@@ -6,7 +6,8 @@ def make_archive(filepaths, dest_dir):
     print (dest_path)
     with zipfile.ZipFile(dest_path, 'w') as archive:
         for filepath in filepaths:
-            archive.write(filepath)
+            filepath = pathlib.Path(filepath)
+            archive.write(filepath, arcname=filepath.name)
 
 # allows testing of function within the file
 if __name__ == '__main__':
