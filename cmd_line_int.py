@@ -17,14 +17,14 @@ while user_action != "exit":
     if user_action.startswith("add"):
         todo=user_action[4:] + "\n"
 
-        todos=functions.get_todos()
+        todos= functions.get_todos()
 
         todos.append(todo)
 
         functions.write_todos(todos)
 
     elif user_action.startswith("show"):
-        todos=functions.get_todos()
+        todos= functions.get_todos()
 
         for index,item in enumerate(todos):
             item=item.strip('\n')
@@ -36,7 +36,7 @@ while user_action != "exit":
             number=int(user_action[5:])
             number=number-1
 
-            todos=functions.get_todos()
+            todos= functions.get_todos()
 
             new_todo=input("What is the new item?")
             todos[number]=new_todo + "\n"
@@ -52,7 +52,7 @@ while user_action != "exit":
             number = int(user_action[5:])
             number = number - 1
 
-            todos=functions.get_todos()
+            todos= functions.get_todos()
             todo_to_remove=todos[number].strip('\n')
             todos.pop(number)
 
